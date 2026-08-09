@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div>
+            <h1>TaskFlow</h1>
+            <p id="projectTitle">Project</p>
+        </div>
+
+        <div class="user-area">
+            <span id="welcomeUser">Welcome</span>
+            <button id="backToDashboardBtn">Dashboard</button>
+            <button id="logoutBtn">Logout</button>
+        </div>
+
+    </header>
+
+
+    <main class="project-page">
+
+        <!-- PROJECT INFORMATION -->
+
+        <section class="project-info card">
+
+            <h2 id="projectName">Loading project...</h2>
+
+            <p id="projectDescription"></p>
+
+        </section>
+
+
+        <!-- CREATE TASK -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Create Task</h2>
+                    <p>Add a task to this project.</p>
+                </div>
+
+            </div>
+
+            <form id="taskForm">
+
+                <label>Task Title</label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Example: Build Login Page"
+                    required
+                >
+
+                <label>Description</label>
+
+                <textarea
+                    id="taskDescription"
+                    placeholder="Describe the task"
+                    rows="3"
+                ></textarea>
+
+                <label>Assign To</label>
+
+                <select id="taskAssignee">
+
+                    <option value="">
+                        Unassigned
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    Create Task
+                </button>
+
+            </form>
+
+            <p id="taskMessage"></p>
+
+        </section>
+
+
+        <!-- TASK BOARD -->
+
+        <section class="task-board-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Task Board</h2>
+                    <p>Track the progress of your project.</p>
+                </div>
+
+            </div>
+
+
+            <div class="task-board">
+
+                <!-- TO DO -->
+
+                <div class="task-column">
+
+                    <h3>To Do</h3>
+
+                    <div id="todoTasks" class="task-list">
+                    </div>
+
+                </div>
+
+
+                <!-- IN PROGRESS -->
+
+                <div class="task-column">
+
+                    <h3>In Progress</h3>
+
+                    <div id="progressTasks" class="task-list">
+                    </div>
+
+                </div>
+
+
+                <!-- DONE -->
+
+                <div class="task-column">
+
+                    <h3>Done</h3>
+
+                    <div id="doneTasks" class="task-list">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK DETAILS / COMMENTS -->
+
+        <section
+            id="taskDetails"
+            class="card hidden"
+        >
+
+            <div class="section-header">
+
+                <div>
+                    <h2 id="selectedTaskTitle">
+                        Task Details
+                    </h2>
+
+                    <p id="selectedTaskDescription"></p>
+                </div>
+
+                <button
+                    id="closeTaskDetailsBtn"
+                    class="secondary-btn"
+                >
+                    Close
+                </button>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="task-status-control">
+
+                <label>Task Status</label>
+
+                <select id="taskStatus">
+
+                    <option value="To Do">
+                        To Do
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Done">
+                        Done
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- COMMENTS -->
+
+            <div class="comments-section">
+
+                <h3>Comments</h3>
+
+                <div id="commentsContainer">
+                    <!-- Comments appear here -->
+                </div>
+
+
+                <form id="commentForm">
+
+                    <textarea
+                        id="commentContent"
+                        placeholder="Write a comment..."
+                        rows="3"
+                        required
+                    ></textarea>
+
+                    <button type="submit">
+                        Add Comment
+                    </button>
+
+                </form>
+
+                <p id="commentMessage"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
